@@ -167,6 +167,10 @@ format(text, { maxKeyLength: 20, indent: 4 })
 
 See the [changelog](https://github.com/mazsola739/json-tabifier/blob/main/CHANGELOG.md) for details.
 
+## Support
+
+If json-tabifier keeps your JSON tidy, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+
 ## License
 
 [MIT](LICENSE) © [Rika](https://mazsola739.github.io/mazsola739/)
