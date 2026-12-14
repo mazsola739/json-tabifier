@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.0.4 (2026-12-14)
 
+- `funding` field and a Support section in the README: the package can be sponsored.
 - `author` field and README link to the author's portfolio.
 
 ## 2.0.3 (2026-11-20)
