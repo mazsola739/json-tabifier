@@ -1,0 +1,32 @@
+name: Publish to npm
+
+# A new version number in package.json on main goes to npm by itself. npm trusts this workflow
+# (trusted publishing, set up on npmjs.com), so there is no token or password anywhere.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      # package.json also changes without a new version; then there is nothing to publish.
+      # prepublishOnly runs the tests and the formatting check first.
+      - run: |
+          version=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "json-tabifier@$version" version)" ]; then
+            echo "$version is already on npm"
+          else
+            npm publish
+          fi
