@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5 (2026-12-15)
+
+- README: a sponsor badge next to the others.
+
 ## 2.0.4 (2026-12-14)
 
 - `funding` field and a Support section in the README: the package can be sponsored.
