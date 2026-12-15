@@ -80,6 +80,7 @@ npx tabify                        # formats ./package.json
 npx tabify .                      # every .json file under the current directory
 npx tabify tsconfig.json config/  # the given files, and .json files in the given directories
 npx tabify --check                # changes nothing; exit code 1 if a file needs formatting
+cat data.json | npx tabify -      # reads standard input, writes the result to standard output
 ```
 
 | Option            | Description                                                    |
@@ -89,6 +90,8 @@ npx tabify --check                # changes nothing; exit code 1 if a file needs
 | `-q`, `--quiet`   | Only print errors                                              |
 | `-h`, `--help`    | Show the help                                                  |
 | `-v`, `--version` | Show the version number                                        |
+
+Files with comments or trailing commas (`tsconfig.json` and the like) are skipped with a note, not rewritten and not an error. Any other invalid JSON is an error.
 
 Exit codes: `0` everything is fine, `1` files need formatting (with `--check`), `2` an error occurred (invalid JSON, missing file, invalid config).
 

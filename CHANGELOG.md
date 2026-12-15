@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Files with comments or trailing commas (`tsconfig.json`) are skipped with a note instead of failing the run.
+- `tabify -` formats standard input to standard output (`--check` works too).
+
 ## 2.0.5 (2026-12-15)
 
 - README: a sponsor badge next to the others.

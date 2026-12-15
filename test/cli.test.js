@@ -116,13 +116,40 @@ describe('tabify', () => {
     })
 
     it('reports invalid JSON, keeps going and exits with 2', () => {
-        write({ 'bad.json': '{\n  // comment\n  "a": 1\n}', 'good.json': UGLY })
+        write({ 'bad.json': '{\n  "a": \n}', 'good.json': UGLY })
         const { code, stderr } = tabify('.')
         assert.equal(code, 2)
         assert.equal(read('good.json'), PRETTY)
-        assert.equal(read('bad.json'), '{\n  // comment\n  "a": 1\n}')
+        assert.equal(read('bad.json'), '{\n  "a": \n}')
         assert.match(stderr, /bad\.json: invalid JSON/)
-        assert.match(stderr, /comments are not valid JSON/)
+    })
+
+    it('skips files with comments instead of failing', () => {
+        const jsonc = '{\n  // comment\n  "a": 1, /* x */\n  "url": "http://x//y",\n}\n'
+        write({ 'tsconfig.json': jsonc, 'good.json': UGLY })
+        const { code, stdout, stderr } = tabify('.')
+        assert.equal(code, 0)
+        assert.equal(stderr, '')
+        assert.equal(read('tsconfig.json'), jsonc)
+        assert.equal(read('good.json'), PRETTY)
+        assert.match(stdout, /skipped {2}tsconfig\.json \(has comments\)/)
+        assert.match(stdout, /1 skipped/)
+    })
+
+    it('formats standard input to standard output with "-"', () => {
+        let stdout = ''
+        const io = { cwd: dir, stdin: UGLY, stdout: { write: (s) => { stdout += s } }, stderr: { write: () => {} } }
+        assert.equal(run(['-'], io), 0)
+        assert.equal(stdout, PRETTY)
+        assert.equal(run(['-', '--check'], { ...io, stdout: { write: () => {} } }), 1)
+        assert.equal(run(['-c', '-'], { ...io, stdin: PRETTY }), 0)
+    })
+
+    it('reports invalid JSON on standard input', () => {
+        let stderr = ''
+        const code = run(['-'], { cwd: dir, stdin: '{', stdout: { write: () => {} }, stderr: { write: (s) => { stderr += s } } })
+        assert.equal(code, 2)
+        assert.match(stderr, /stdin: invalid JSON/)
     })
 
     it('explains a missing package.json', () => {
