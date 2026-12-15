@@ -4,6 +4,7 @@
 [![CI](https://github.com/mazsola739/json-tabifier/actions/workflows/ci.yml/badge.svg)](https://github.com/mazsola739/json-tabifier/actions/workflows/ci.yml)
 [![node](https://img.shields.io/node/v/json-tabifier)](https://nodejs.org)
 [![license](https://img.shields.io/npm/l/json-tabifier)](LICENSE)
+[![sponsor](https://img.shields.io/badge/sponsor-%E2%99%A5-ea4aaa)](https://mazsola739.github.io/mazsola739/support/)
 
 Formats `package.json` and other JSON files so that the values line up in a neat column.
 
